@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Test Register API</title>
+  <style>body{font-family:Segoe UI,Arial;max-width:720px;margin:24px}label{display:block;margin-top:12px}input{width:100%;padding:8px;margin-top:6px}button{margin-top:12px;padding:10px 16px}</style>
+</head>
+<body>
+  <h2>Uji `register.php`</h2>
+  <label>Nama <input id="name" value="tes"/></label>
+  <label>Email <input id="email" value="tes@example.com"/></label>
+  <label>Password <input id="password" value="1234"/></label>
+  <button id="send">Kirim Register</button>
+
+  <h3>Response</h3>
+  <pre id="out">(belum ada respon)</pre>
+
+  <script>
+    const out = document.getElementById('out');
+    document.getElementById('send').addEventListener('click', async () => {
+      out.textContent = 'Mengirim...';
+      const body = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+      };
+      try {
+        const resp = await fetch('register.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          mode: 'cors'
+        });
+        const text = await resp.text();
+        out.textContent = 'HTTP ' + resp.status + '\n' + text;
+      } catch (e) {
+        out.textContent = 'Error: ' + e.toString();
+        console.error(e);
+      }
+    });
+  </script>
+</body>
+</html>
